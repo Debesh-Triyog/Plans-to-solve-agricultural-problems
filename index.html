@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal Agricultural Revival - Complete Solution Framework</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 min-h-screen">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const NepalAgriSolution = () => {
+            const [activeTab, setActiveTab] = useState('problem');
+            const [selectedSolution, setSelectedSolution] = useState(null);
+            const [selectedNutrient, setSelectedNutrient] = useState(null);
+
+            const problemData = {
+                title: "The Hidden Crisis: Fallow Land Epidemic",
+                stats: [
+                    { label: "Land Left Fallow", value: "32%", impact: "critical" },
+                    { label: "Daily Migration", value: "2,000-2,500", impact: "high" },
+                    { label: "Labor in Agriculture", value: "Women & Elderly", impact: "medium" }
+                ],
+                consequences: [
+                    "Local food production collapse",
+                    "Increased food imports & dependency",
+                    "Soil degradation from abandonment",
+                    "Loss of agricultural knowledge",
+                    "Community breakdown"
+                ]
+            };
+
+            const mechanizationSolutions = [
+                {
+                    id: 'mini-tillers',
+                    name: 'Mini-Tillers & Small HP Tractors',
+                    type: 'Labor Replacement',
+                    cost: 'Low-Medium',
+                    impact: 'High',
+                    description: 'Chinese mini-tillers (2-wheel tractors) suitable for terraced hillside farming',
+                    advantages: [
+                        'Small enough for narrow terraces',
+                        'Affordable (₹50,000-₹150,000)',
+                        'Reduces plowing time by 70%',
+                        'Can be operated by women and elderly'
+                    ],
+                    challenges: [
+                        'Limited fuel infrastructure in hills',
+                        'Need for operator training',
+                        'Spare parts availability'
+                    ],
+                    implementation: 'Custom hiring centers + cooperative ownership model'
+                },
+                {
+                    id: 'chest-spreaders',
+                    name: 'Chest-Mounted Seed/Fertilizer Spreaders',
+                    type: 'Precision Agriculture',
+                    cost: 'Very Low',
+                    impact: 'Medium-High',
+                    description: 'Simple mechanization for uniform seed and fertilizer distribution',
+                    advantages: [
+                        'Doubles labor efficiency',
+                        'Improves yield by 15-20%',
+                        'Costs under ₹5,000',
+                        'No fuel required',
+                        'Immediate adoption possible'
+                    ],
+                    challenges: [
+                        'Requires farmer training',
+                        'Works best on prepared seedbeds'
+                    ],
+                    implementation: 'Subsidized distribution through cooperatives'
+                },
+                {
+                    id: 'solar-tools',
+                    name: 'Solar-Powered Agricultural Tools',
+                    type: 'Sustainable Energy',
+                    cost: 'Medium',
+                    impact: 'High',
+                    description: 'Electric pumps, sprayers, and processing equipment powered by solar',
+                    advantages: [
+                        'No fuel dependency',
+                        'Nepal has abundant electricity',
+                        'Lower operating costs',
+                        'Environmentally friendly',
+                        'Reduces CO2 emissions'
+                    ],
+                    challenges: [
+                        'Higher initial investment',
+                        'Weather dependency for solar',
+                        'Technical maintenance needs'
+                    ],
+                    implementation: 'Government subsidies + microfinance support'
+                },
+                {
+                    id: 'custom-hiring',
+                    name: 'Custom Hiring Centers (CHCs)',
+                    type: 'Service Model',
+                    cost: 'Collective Investment',
+                    impact: 'Very High',
+                    description: 'Community-based equipment rental centers',
+                    advantages: [
+                        'Reduces individual farmer costs',
+                        'Professional maintenance',
+                        'Access to expensive equipment',
+                        'Creates local employment',
+                        'Scalable model'
+                    ],
+                    challenges: [
+                        'Requires organizational capacity',
+                        'Initial capital investment',
+                        'Scheduling coordination'
+                    ],
+                    implementation: 'Public-private partnership with cooperative management'
+                }
+            ];
+
+            const soilSolutions = [
+                {
+                    id: 'biochar-basic',
+                    name: 'Biochar Production & Application',
+                    type: 'Soil Carbon Enhancement',
+                    cost: 'Low',
+                    impact: 'Very High',
+                    description: 'Convert agricultural waste into soil-enriching biochar using simple kilns',
+                    scienceData: {
+                        soilImprovements: [
+                            'Increases soil pH by 0.5-1.5 units (combats acidity)',
+                            'Reduces bulk density by 5-16%',
+                            'Boosts organic matter content by 33%',
+                            'Improves water retention by 15-25%',
+                            'Enhances cation exchange capacity (nutrient holding)'
+                        ],
+                        yieldImpact: '140% maize yield increase by year 4',
+                        carbonSequestration: 'Stores carbon for 100+ years',
+                        applicationRate: '5-20 tons per hectare'
+                    },
+                    productionMethod: {
+                        name: 'Kon-Tiki Flame Curtain Kiln',
+                        features: [
+                            'Cost-efficient production',
+                            'Uses agricultural waste (rice straw, maize stalks, forest residue)',
+                            'Simple operation - can be done at village level',
+                            'Produces 100-500 kg biochar per batch',
+                            'Minimal air pollution compared to open burning'
+                        ]
+                    },
+                    advantages: [
+                        'Uses waste materials (no cost)',
+                        'Long-lasting soil improvement',
+                        'Works on degraded/acidic soils',
+                        'Reduces need for chemical fertilizers',
+                        'Climate change mitigation'
+                    ],
+                    nepalTrials: '21 field trials across 13 crops showed consistent benefits',
+                    implementation: 'Village-level biochar production cooperatives'
+                },
+                {
+                    id: 'nutrient-enriched',
+                    name: 'Nutrient-Enriched Biochar',
+                    type: 'Advanced Soil Amendment',
+                    cost: 'Low-Medium',
+                    impact: 'Very High',
+                    description: 'Biochar soaked in liquid nutrients for immediate + long-term benefits',
+                    methods: [
+                        {
+                            name: 'Cow Urine Enrichment',
+                            nutrients: 'Natural NPK + micronutrients',
+                            process: 'Soak biochar in fermented cow urine for 2-4 weeks',
+                            cost: 'Free (using farm resources)',
+                            benefits: 'Traditional knowledge meets modern science'
+                        },
+                        {
+                            name: 'Mineral NPK Enrichment',
+                            nutrients: '60-100 kg N, 5-60 kg P₂O₅, 60-100 kg K₂O per ton biochar',
+                            process: 'Dissolve fertilizer in water, soak biochar',
+                            cost: 'Medium (fertilizer cost)',
+                            benefits: 'Precise nutrient delivery'
+                        }
+                    ],
+                    applicationRate: '0.5-2 tons per hectare in root zone',
+                    advantages: [
+                        'Combines immediate nutrient release + long-term soil building',
+                        'Reduces fertilizer waste/leaching',
+                        'Better nutrient use efficiency',
+                        'Lower application rates needed',
+                        'Proven in Nepal field trials'
+                    ],
+                    implementation: 'Training programs + demonstration farms'
+                },
+                {
+                    id: 'bokashi-biochar',
+                    name: 'Bokashi-Biochar Fermentation',
+                    type: 'Premium Compost',
+                    cost: 'Low',
+                    impact: 'Exceptional',
+                    description: 'Anaerobic fermentation of organic matter with biochar using beneficial microbes',
+                    process: [
+                        'Mix organic waste + biochar + lactobacilli (from rice wash water)',
+                        'Anaerobic fermentation for 2-4 weeks',
+                        'Results in nutrient-dense, microbially-rich amendment'
+                    ],
+                    provenResults: {
+                        maizeGrowth: '243% increase vs. mineral NPK',
+                        soilP: 'Reached acceptable plant-available P',
+                        efficiency: '3x more effective than conventional compost'
+                    },
+                    advantages: [
+                        'Superior to conventional composting',
+                        'Faster process (2-4 weeks vs. 3-6 months)',
+                        'Beneficial microorganisms boost soil health',
+                        'No smell during fermentation',
+                        'Can use any organic waste',
+                        'Perfect for small-scale farmers'
+                    ],
+                    microbes: 'Lactobacilli improve nutrient availability & organic matter turnover',
+                    implementation: 'Household-level production with cooperative support'
+                },
+                {
+                    id: 'integrated',
+                    name: 'Integrated Nutrient Management',
+                    type: 'Complete System',
+                    cost: 'Variable',
+                    impact: 'Maximum',
+                    description: 'Combine biochar, compost, and targeted mineral fertilizers',
+                    approach: [
+                        'Base: Biochar for long-term soil structure (every 3-5 years)',
+                        'Annual: Bokashi-biochar compost for nutrients + microbes',
+                        'Seasonal: Precision mineral fertilizer only where needed',
+                        'Continuous: Mulching and crop rotation'
+                    ],
+                    benefits: [
+                        'Reduces chemical fertilizer needs by 40-60%',
+                        'Builds soil organic matter over time',
+                        'Improves water efficiency',
+                        'Reduces erosion on slopes',
+                        'Sustainable and self-reinforcing'
+                    ],
+                    economics: 'Higher yields + lower inputs = 300% profit increase',
+                    implementation: 'Extension services + farmer field schools'
+                }
+            ];
+
+            const macronutrients = [
+                {
+                    id: 'nitrogen',
+                    name: 'Nitrogen (N)',
+                    category: 'Primary Macronutrient',
+                    mobility: 'Mobile',
+                    functions: [
+                        'Essential for photosynthesis and chlorophyll production',
+                        'Critical component of proteins and amino acids',
+                        'Promotes vegetative growth and green leaf development',
+                        'Key for enzyme formation and energy transfer'
+                    ],
+                    deficiencySymptoms: [
+                        'Uniform yellowing of older/lower leaves (starts at tips)',
+                        'Stunted, spindly growth',
+                        'Pale yellowish-green foliage throughout plant',
+                        'Early leaf drop',
+                        'Reduced fruit/seed production',
+                        'Occasionally pink tints on leaves'
+                    ],
+                    causes: [
+                        'Easily washed out by rain and irrigation',
+                        'Sandy, light soils with low organic matter',
+                        'Intensive cropping without replenishment',
+                        'Container plants after a few months'
+                    ],
+                    solutions: [
+                        'Apply nitrogen-rich fertilizers (urea, ammonium sulfate)',
+                        'Use compost and manure regularly',
+                        'Plant nitrogen-fixing legumes (beans, peas) in rotation',
+                        'Apply biochar enriched with cow urine',
+                        'Foliar spray with dilute liquid fertilizer for quick fix'
+                    ],
+                    prevention: [
+                        'Maintain soil organic matter through composting',
+                        'Use slow-release nitrogen fertilizers',
+                        'Apply mulch to reduce nutrient leaching',
+                        'Regular soil testing to monitor N levels'
+                    ],
+                    affectedFirst: 'Older/lower leaves (mobile nutrient)'
+                },
+                {
+                    id: 'phosphorus',
+                    name: 'Phosphorus (P)',
+                    category: 'Primary Macronutrient',
+                    mobility: 'Mobile',
+                    functions: [
+                        'Essential for root development and establishment',
+                        'Critical for flowering and fruit production',
+                        'Strengthens cellular structures',
+                        'Involved in photosynthesis and energy transfer (ATP)',
+                        'Improves disease resistance'
+                    ],
+                    deficiencySymptoms: [
+                        'Dark green to bluish-green leaves',
+                        'Purple, reddish, or bronze coloring on leaves and stems',
+                        'Stunted, weak growth with delayed maturity',
+                        'Poor root development',
+                        'Reduced flowering and fruiting',
+                        'Older leaves affected first'
+                    ],
+                    causes: [
+                        'Highly acidic or alkaline soils (locks up P)',
+                        'Cold soil temperatures reduce P uptake',
+                        'Soils high in iron or aluminum',
+                        'Excessive calcium in alkaline soils'
+                    ],
+                    solutions: [
+                        'Apply phosphate fertilizers (superphosphate, bone meal)',
+                        'Use biochar enriched with P-rich nutrients',
+                        'Apply rock phosphate for long-term release',
+                        'Adjust soil pH to 6.0-7.0 for optimal P availability',
+                        'Use mycorrhizal fungi to enhance P uptake'
+                    ],
+                    prevention: [
+                        'Maintain proper soil pH',
+                        'Incorporate organic matter and compost',
+                        'Avoid over-liming acidic soils',
+                        'Apply P fertilizer at planting for root crops'
+                    ],
+                    affectedFirst: 'Older leaves (mobile nutrient)'
+                },
+                {
+                    id: 'potassium',
+                    name: 'Potassium (K)',
+                    category: 'Primary Macronutrient',
+                    mobility: 'Mobile',
+                    functions: [
+                        'Regulates water uptake and stomata function',
+                        'Enhances disease resistance and stress tolerance',
+                        'Improves fruit quality and sugar content',
+                        'Activates enzyme systems',
+                        'Strengthens stems and overall plant vigor'
+                    ],
+                    deficiencySymptoms: [
+                        'Yellowing or browning of leaf margins and tips (firing)',
+                        'Leaf edges appear scorched or burned',
+                        'Mottled or chlorotic areas on older leaves',
+                        'Weak, thin stems prone to lodging',
+                        'Poor fruit quality and reduced yields',
+                        'Increased susceptibility to disease',
+                        'Midrib remains green while edges die'
+                    ],
+                    causes: [
+                        'Sandy, light soils with low K retention',
+                        'Excessive leaching from heavy rainfall',
+                        'High calcium or magnesium competing with K',
+                        'Intensive cropping without K replenishment'
+                    ],
+                    solutions: [
+                        'Apply potassium fertilizers (potash, sulfate of potash)',
+                        'Use wood ash (rich in potassium)',
+                        'Apply compost and manure',
+                        'Foliar spray with potassium sulfate',
+                        'Use bokashi-biochar enriched with K'
+                    ],
+                    prevention: [
+                        'Regular soil testing and balanced fertilization',
+                        'Avoid excessive nitrogen application',
+                        'Maintain soil organic matter',
+                        'Use slow-release K fertilizers'
+                    ],
+                    affectedFirst: 'Older leaves (mobile nutrient)'
+                },
+                {
+                    id: 'calcium',
+                    name: 'Calcium (Ca)',
+                    category: 'Secondary Macronutrient',
+                    mobility: 'Immobile',
+                    functions: [
+                        'Essential for cell wall structure and strength',
+                        'Critical for root tip and shoot growth',
+                        'Regulates enzyme activity',
+                        'Helps in nutrient uptake and transport',
+                        'Improves soil structure'
+                    ],
+                    deficiencySymptoms: [
+                        'Death of growing tips (terminal buds)',
+                        'Distorted, twisted new leaves',
+                        'Blossom-end rot in tomatoes and peppers',
+                        'Tip burn in lettuce and cabbage',
+                        'Poor root development with brown, stubby roots',
+                        'Young leaves affected first'
+                    ],
+                    causes: [
+                        'Acidic soils (pH below 5.5)',
+                        'Drought stress limiting Ca movement',
+                        'Excessive potassium or magnesium',
+                        'Sandy soils with low Ca retention'
+                    ],
+                    solutions: [
+                        'Apply lime (calcium carbonate) to raise pH',
+                        'Use gypsum (calcium sulfate) in neutral/alkaline soils',
+                        'Maintain consistent soil moisture',
+                        'Foliar spray with calcium chloride for immediate needs',
+                        'Apply bone meal or dolomite limestone'
+                    ],
+                    prevention: [
+                        'Maintain soil pH at 6.0-7.0',
+                        'Regular liming of acidic soils',
+                        'Ensure adequate and consistent watering',
+                        'Avoid excessive potassium fertilization'
+                    ],
+                    affectedFirst: 'Young leaves and growing tips (immobile nutrient)'
+                },
+                {
+                    id: 'magnesium',
+                    name: 'Magnesium (Mg)',
+                    category: 'Secondary Macronutrient',
+                    mobility: 'Mobile',
+                    functions: [
+                        'Central component of chlorophyll molecule',
+                        'Essential for photosynthesis',
+                        'Activates many enzyme systems',
+                        'Involved in protein synthesis',
+                        'Helps in phosphorus uptake and transport'
+                    ],
+                    deficiencySymptoms: [
+                        'Interveinal chlorosis (yellowing between veins)',
+                        'Green veins with yellow/white areas between',
+                        'Leaf margins may become yellow or reddish-purple',
+                        'Older leaves affected first',
+                        'Leaves may become brittle',
+                        'Premature leaf drop'
+                    ],
+                    causes: [
+                        'Sandy, acidic soils',
+                        'Excessive potassium fertilization (K competes with Mg)',
+                        'Heavy rainfall leaching Mg',
+                        'High calcium levels blocking Mg uptake'
+                    ],
+                    solutions: [
+                        'Apply Epsom salts (magnesium sulfate) at 30g per sq m',
+                        'Use dolomite limestone (contains Ca and Mg) at 100g per sq m',
+                        'Foliar spray with Epsom salts (20g per liter water)',
+                        'Reduce high-potassium fertilizers',
+                        'Apply compost and organic matter'
+                    ],
+                    prevention: [
+                        'Balance NPK fertilization (avoid excess K)',
+                        'Regular application of dolomite on acidic soils',
+                        'Maintain adequate organic matter',
+                        'Soil test to monitor Mg levels'
+                    ],
+                    affectedFirst: 'Older leaves (mobile nutrient)'
+                },
+                {
+                    id: 'sulfur',
+                    name: 'Sulfur (S)',
+                    category: 'Secondary Macronutrient',
+                    mobility: 'Immobile',
+                    functions: [
+                        'Component of amino acids and proteins',
+                        'Essential for chlorophyll formation',
+                        'Supports enzyme activity',
+                        'Important for oil and seed production',
+                        'Enhances disease resistance'
+                    ],
+                    deficiencySymptoms: [
+                        'Yellowing of young leaves (similar to N but on new growth)',
+                        'Uniform pale green to yellow color',
+                        'Stunted growth',
+                        'Thin, spindly stems',
+                        'Delayed maturity',
+                        'Young leaves affected first (unlike nitrogen)'
+                    ],
+                    causes: [
+                        'Sandy soils with low organic matter',
+                        'Heavy leaching from rainfall',
+                        'Low sulfur in modern fertilizers',
+                        'Reduced atmospheric sulfur deposition'
+                    ],
+                    solutions: [
+                        'Apply sulfur-containing fertilizers (ammonium sulfate, gypsum)',
+                        'Use elemental sulfur',
+                        'Apply compost and manure',
+                        'Use potassium sulfate instead of potassium chloride',
+                        'Incorporate crop residues'
+                    ],
+                    prevention: [
+                        'Regular organic matter additions',
+                        'Use sulfur-coated urea',
+                        'Avoid excessive leaching',
+                        'Choose fertilizers with sulfur content'
+                    ],
+                    affectedFirst: 'Young leaves (immobile nutrient)'
+                }
+            ];
+
+            const micronutrients = [
+                {
+                    id: 'iron',
+                    name: 'Iron (Fe)',
+                    category: 'Micronutrient',
+                    mobility: 'Immobile',
+                    functions: [
+                        'Essential for chlorophyll synthesis',
+                        'Critical for photosynthesis and respiration',
+                        'Component of many enzymes',
+                        'Involved in nitrogen fixation'
+                    ],
+                    deficiencySymptoms: [
+                        'Interveinal chlorosis on young leaves',
+                        'Sharp distinction between green veins and yellow areas',
+                        'Entire leaf may become whitish or bleached',
+                        'Severe cases: leaves turn completely white',
+                        'Stunted growth',
+                        'Most common in acid-loving (ericaceous) plants'
+                    ],
+                    causes: [
+                        'Alkaline soils (pH above 7.0) lock up iron',
+                        'Poorly drained, waterlogged soils',
+                        'Excessive phosphorus interfering with Fe uptake',
+                        'High calcium carbonate in soil',
+                        'Cold soil temperatures'
+                    ],
+                    solutions: [
+                        'Apply iron chelates (EDDHA, EDTA) for quick results',
+                        'Use iron sulfate (ferrous sulfate)',
+                        'Lower soil pH with sulfur or acidifying fertilizers',
+                        'Foliar spray with iron solution',
+                        'Improve drainage in waterlogged areas'
+                    ],
+                    prevention: [
+                        'Maintain proper soil pH (6.0-6.5)',
+                        'Use ericaceous compost for acid-loving plants',
+                        'Avoid over-liming',
+                        'Ensure good drainage',
+                        'Apply organic matter regularly'
+                    ],
+                    affectedFirst: 'Young leaves (immobile nutrient)'
+                },
+                {
+                    id: 'manganese',
+                    name: 'Manganese (Mn)',
+                    category: 'Micronutrient',
+                    mobility: 'Immobile',
+                    functions: [
+                        'Activates enzymes for photosynthesis',
+                        'Involved in chlorophyll production',
+                        'Important for nitrogen metabolism',
+                        'Helps in disease resistance'
+                    ],
+                    deficiencySymptoms: [
+                        'Interveinal chlorosis on mature/middle leaves',
+                        'Yellow or white areas between green veins',
+                        'Necrotic spots may develop',
+                        'Similar to iron deficiency but on older leaves',
+                        'Reduced growth and flowering'
+                    ],
+                    causes: [
+                        'High soil pH (alkaline conditions)',
+                        'Excessive organic matter',
+                        'Sandy soils with low Mn',
+                        'Over-liming acidic soils'
+                    ],
+                    solutions: [
+                        'Apply manganese sulfate to soil',
+                        'Foliar spray with manganese solution',
+                        'Lower soil pH if too alkaline',
+                        'Use chelated manganese products',
+                        'Reduce excessive liming'
+                    ],
+                    prevention: [
+                        'Maintain soil pH at 5.5-6.5',
+                        'Soil test before liming',
+                        'Regular organic matter additions',
+                        'Avoid over-application of phosphorus'
+                    ],
+                    affectedFirst: 'Mature/middle leaves (immobile nutrient)'
+                },
+                {
+                    id: 'zinc',
+                    name: 'Zinc (Zn)',
+                    category: 'Micronutrient',
+                    mobility: 'Immobile',
+                    functions: [
+                        'Regulates growth hormones (auxins)',
+                        'Essential for protein synthesis',
+                        'Important for enzyme activation',
+                        'Critical for fruiting and seed development'
+                    ],
+                    deficiencySymptoms: [
+                        'Stunted, rosette-like growth',
+                        'Short internodes (distance between leaves)',
+                        'Small, narrow leaves',
+                        'Interveinal chlorosis on new leaves',
+                        'Delayed maturity',
+                        'Poor fruit set and development'
+                    ],
+                    causes: [
+                        'High soil pH (alkaline soils)',
+                        'Excessive phosphorus interfering with Zn',
+                        'Sandy, low-organic-matter soils',
+                        'Cold, wet conditions',
+                        'High calcium carbonate soils'
+                    ],
+                    solutions: [
+                        'Apply zinc sulfate to soil (5-10 kg/hectare)',
+                        'Foliar spray with zinc solution',
+                        'Use chelated zinc products',
+                        'Reduce excessive phosphorus application',
+                        'Lower soil pH if needed'
+                    ],
+                    prevention: [
+                        'Maintain soil pH at 6.0-7.0',
+                        'Avoid excessive P fertilization',
+                        'Regular organic matter additions',
+                        'Use zinc-enriched fertilizers'
+                    ],
+                    affectedFirst: 'Young leaves and growing points (immobile nutrient)'
+                },
+                {
+                    id: 'boron',
+                    name: 'Boron (B)',
+                    category: 'Micronutrient',
+                    mobility: 'Immobile',
+                    functions: [
+                        'Essential for cell wall formation',
+                        'Critical for pollination and seed production',
+                        'Regulates carbohydrate metabolism',
+                        'Involved in calcium uptake',
+                        'Important for root development'
+                    ],
+                    deficiencySymptoms: [
+                        'Death of growing tips and terminal buds',
+                        'Chlorotic young leaves',
+                        'Thick, brittle, or distorted leaves',
+                        'Hollow stems in crops like broccoli',
+                        'Poor fruit set and cracked fruits',
+                        'Abnormal, bushy growth',
+                        'Brown, corky spots on fruits'
+                    ],
+                    causes: [
+                        'Sandy, light soils',
+                        'Low organic matter',
+                        'Drought conditions',
+                        'High pH alkaline soils',
+                        'Excessive liming'
+                    ],
+                    solutions: [
+                        'Apply borax or boric acid (carefully - narrow safe range)',
+                        'Use boron-enriched fertilizers',
+                        'Foliar spray with dilute borax solution',
+                        'Maintain consistent soil moisture',
+                        'Apply compost rich in organic matter'
+                    ],
+                    prevention: [
+                        'Soil test regularly (B toxicity risk)',
+                        'Maintain adequate organic matter',
+                        'Ensure consistent irrigation',
+                        'Avoid over-liming'
+                    ],
+                    warning: 'CAUTION: Very narrow range between deficiency and toxicity!',
+                    affectedFirst: 'Young leaves and growing tips (immobile nutrient)'
+                },
+                {
+                    id: 'copper',
+                    name: 'Copper (Cu)',
+                    category: 'Micronutrient',
+                    mobility: 'Immobile',
+                    functions: [
+                        'Component of enzyme systems',
+                        'Involved in photosynthesis and respiration',
+                        'Important for protein and carbohydrate metabolism',
+                        'Helps in disease resistance',
+                        'Involved in lignin formation (stem strength)'
+                    ],
+                    deficiencySymptoms: [
+                        'Wilting and death of leaf tips',
+                        'Young leaves become twisted or distorted',
+                        'Chlorosis of young leaves',
+                        'Stunted growth with short internodes',
+                        'Poor seed production',
+                        'Dieback of growing points'
+                    ],
+                    causes: [
+                        'High pH alkaline soils',
+                        'Organic soils with low Cu',
+                        'Sandy, heavily leached soils',
+                        'Excessive phosphorus or nitrogen'
+                    ],
+                    solutions: [
+                        'Apply copper sulfate to soil',
+                        'Use chelated copper products',
+                        'Foliar spray with copper solution',
+                        'Lower soil pH if too alkaline',
+                        'Apply compost and manure'
+                    ],
+                    prevention: [
+                        'Maintain soil pH at 6.0-7.0',
+                        'Regular organic matter additions',
+                        'Avoid excessive N and P',
+                        'Soil testing every 2-3 years'
+                    ],
+                    affectedFirst: 'Young leaves (immobile nutrient)'
+                },
+                {
+                    id: 'molybdenum',
+                    name: 'Molybdenum (Mo)',
+                    category: 'Micronutrient',
+                    mobility: 'Mobile',
+                    functions: [
+                        'Essential for nitrogen fixation in legumes',
+                        'Involved in nitrate reduction',
+                        'Component of several enzymes',
+                        'Important for protein synthesis'
+                    ],
+                    deficiencySymptoms: [
+                        'Pale green to yellow older leaves',
+                        'Similar to nitrogen deficiency',
+                        'Mottled, interveinal chlorosis',
+                        'Leaf margins may curl upward',
+                        'Stunted growth',
+                        'Poor nodulation in legumes'
+                    ],
+                    causes: [
+                        'Very acidic soils (pH below 5.5)',
+                        'Sandy, low-organic soils',
+                        'Excessive sulfur interfering with Mo',
+                        'Heavy leaching'
+                    ],
+                    solutions: [
+                        'Apply sodium or ammonium molybdate',
+                        'Raise soil pH with lime',
+                        'Seed treatment with Mo solution',
+                        'Foliar spray with molybdenum',
+                        'Apply compost'
+                    ],
+                    prevention: [
+                        'Maintain soil pH at 6.0-7.0',
+                        'Regular liming of acidic soils',
+                        'Organic matter additions',
+                        'Reduce excessive sulfur application'
+                    ],
+                    affectedFirst: 'Older leaves (mobile nutrient)'
+                },
+                {
+                    id: 'chlorine',
+                    name: 'Chlorine (Cl)',
+                    category: 'Micronutrient',
+                    mobility: 'Mobile',
+                    functions: [
+                        'Involved in photosynthesis',
+                        'Regulates stomata opening/closing',
+                        'Helps in disease resistance',
+                        'Maintains osmotic balance'
+                    ],
+                    deficiencySymptoms: [
+                        'Wilting of leaf margins despite adequate water',
+                        'Chlorotic and necrotic spotting',
+                        'Abrupt boundaries between dead and living tissue',
+                        'Highly branched, stubby roots',
+                        'Bronzing of leaves'
+                    ],
+                    causes: [
+                        'Very rare in most soils',
+                        'Sandy, heavily leached soils',
+                        'Excessive rainfall areas',
+                        'Use of chlorine-free fertilizers'
+                    ],
+                    solutions: [
+                        'Apply potassium chloride (KCl)',
+                        'Use regular irrigation water (often contains Cl)',
+                        'Apply small amounts of table salt in severe cases',
+                        'Switch to chloride-containing fertilizers'
+                    ],
+                    prevention: [
+                        'Rarely needed - Cl is usually sufficient',
+                        'Use KCl instead of K₂SO₄ occasionally',
+                        'Normal irrigation provides adequate Cl'
+                    ],
+                    note: 'Deficiency is extremely rare; toxicity is more common',
+                    affectedFirst: 'Older leaves (mobile nutrient)'
+                }
+            ];
+
+            const implementationPlan = {
+                phase1: {
+                    title: 'Pilot & Proof (6 months)',
+                    actions: [
+                        'Select 3-5 villages in different terrain types',
+                        'Establish demonstration plots with all technologies',
+                        'Train 20-30 "champion farmers" per village',
+                        'Set up 1-2 biochar production kilns per village',
+                        'Introduce 2-3 mini-tillers through custom hiring',
+                        'Document results meticulously'
+                    ],
+                    budget: '₹25-50 lakhs per village',
+                    partners: 'Local cooperatives, agricultural extension, NGOs'
+                },
+                phase2: {
+                    title: 'Scale & Refine (12 months)',
+                    actions: [
+                        'Expand to 25-30 villages based on learnings',
+                        'Establish custom hiring centers in each cluster',
+                        'Create biochar cooperatives for production',
+                        'Launch soil testing service',
+                        'Develop supply chain for spare parts',
+                        'Start farmer-to-farmer training network'
+                    ],
+                    budget: '₹2-3 crores total',
+                    funding: 'Government subsidies + development banks + private investment'
+                },
+                phase3: {
+                    title: 'Systemic Change (2-3 years)',
+                    actions: [
+                        'Policy advocacy for supportive regulations',
+                        'Local manufacturing of appropriate equipment',
+                        'Certification program for biochar quality',
+                        'Market linkages for surplus production',
+                        'Digital platform for equipment booking',
+                        'Measure impact on migration rates'
+                    ],
+                    impact: '100,000+ hectares brought back into production',
+                    vision: 'Self-sustaining agricultural ecosystem'
+                }
+            };
+
+            const Tab = ({ id, label, active, onClick }) => (
+                <button
+                    onClick={() => onClick(id)}
+                    className={`px-4 py-2 font-semibold rounded-t-lg transition-all text-sm ${
+                        active
+                            ? 'bg-white text-emerald-700 shadow-lg'
+                            : 'bg-emerald-100 text-emerald-600 hover:bg-emerald-200'
+                    }`}
+                >
+                    {label}
+                </button>
+            );
+
+            const StatCard = ({ label, value, impact }) => {
+                const colors = {
+                    critical: 'bg-red-100 border-red-400 text-red-800',
+                    high: 'bg-orange-100 border-orange-400 text-orange-800',
+                    medium: 'bg-yellow-100 border-yellow-400 text-yellow-800'
+                };
+
+                return (
+                    <div className={`p-6 rounded-lg border-2 ${colors[impact]}`}>
+                        <div className="text-3xl font-bold mb-2">{value}</div>
+                        <div className="text-sm font-medium">{label}</div>
+                    </div>
+                );
+            };
+
+            const SolutionCard = ({ solution, onClick }) => (
+                <div
+                    onClick={() => onClick(solution)}
+                    className="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow cursor-pointer border-2 border-transparent hover:border-emerald-400"
+                >
+                    <div className="flex justify-between items-start mb-3">
+                        <h3 className="text-xl font-bold text-gray-800">{solution.name}</h3>
+                        <span className="text-xs bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full font-semibold">
+                            {solution.type}
+                        </span>
+                    </div>
+                    <p className="text-gray-600 mb-4">{solution.description}</p>
+                    <div className="grid grid-cols-2 gap-3 text-sm">
+                        <div>
+                            <span className="text-gray-500">Cost:</span>
+                            <span className="ml-2 font-semibold text-blue-600">{solution.cost}</span>
+                        </div>
+                        <div>
+                            <span className="text-gray-500">Impact:</span>
+                            <span className="ml-2 font-semibold text-green-600">{solution.impact}</span>
+                        </div>
+                    </div>
+                </div>
+            );
+
+            const NutrientCard = ({ nutrient, onClick }) => {
+                const categoryColors = {
+                    'Primary Macronutrient': 'bg-blue-100 border-blue-400',
+                    'Secondary Macronutrient': 'bg-teal-100 border-teal-400',
+                    'Micronutrient': 'bg-purple-100 border-purple-400'
+                };
+
+                const mobilityColors = {
+                    'Mobile': 'bg-green-100 text-green-700',
+                    'Immobile': 'bg-orange-100 text-orange-700'
+                };
+
+                return (
+                    <div
+                        onClick={() => onClick(nutrient)}
+                        className={`p-5 rounded-lg border-2 ${categoryColors[nutrient.category]} cursor-pointer hover:shadow-xl transition-all`}
+                    >
+                        <div className="flex justify-between items-start mb-3">
+                            <h3 className="text-xl font-bold text-gray-800">{nutrient.name}</h3>
+                            <span className={`text-xs px-3 py-1 rounded-full font-semibold ${mobilityColors[nutrient.mobility]}`}>
+                                {nutrient.mobility}
+                            </span>
+                        </div>
+                        <p className="text-sm text-gray-600 mb-2">{nutrient.category}</p>
+                        <div className="text-sm text-gray-700">
+                            <strong>First affected:</strong> {nutrient.affectedFirst}
+                        </div>
+                    </div>
+                );
+            };
+
+            const SolutionDetails = ({ solution, onClose }) => {
+                if (!solution) return null;
+
+                return (
+                    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 overflow-y-auto">
+                        <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                            <div className="sticky top-0 bg-emerald-600 text-white p-6 rounded-t-xl">
+                                <div className="flex justify-between items-start">
+                                    <div>
+                                        <h2 className="text-2xl font-bold mb-2">{solution.name}</h2>
+                                        <p className="text-emerald-100">{solution.description}</p>
+                                    </div>
+                                    <button
+                                        onClick={onClose}
+                                        className="text-white hover:text-emerald-200 text-3xl font-bold ml-4"
+                                    >
+                                        ×
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div className="p-6 space-y-6">
+                                {solution.scienceData && (
+                                    <div className="bg-blue-50 p-5 rounded-lg">
+                                        <h3 className="text-lg font-bold text-blue-900 mb-3">Scientific Evidence</h3>
+                                        <div className="space-y-3">
+                                            <div>
+                                                <h4 className="font-semibold text-blue-800 mb-2">Soil Improvements:</h4>
+                                                <ul className="list-disc list-inside space-y-1 text-sm">
+                                                    {solution.scienceData.soilImprovements.map((item, idx) => (
+                                                        <li key={idx} className="text-gray-700">{item}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                <div className="bg-emerald-50 p-5 rounded-lg">
+                                    <h3 className="text-lg font-bold text-emerald-900 mb-3">Advantages</h3>
+                                    <ul className="space-y-2">
+                                        {solution.advantages.map((adv, idx) => (
+                                            <li key={idx} className="flex items-start">
+                                                <span className="text-emerald-600 mr-2 text-xl">✓</span>
+                                                <span className="text-gray-700">{adv}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                {solution.challenges && (
+                                    <div className="bg-orange-50 p-5 rounded-lg">
+                                        <h3 className="text-lg font-bold text-orange-900 mb-3">Challenges</h3>
+                                        <ul className="space-y-2">
+                                            {solution.challenges.map((challenge, idx) => (
+                                                <li key={idx} className="flex items-start">
+                                                    <span className="text-orange-600 mr-2">⚠</span>
+                                                    <span className="text-gray-700 text-sm">{challenge}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+
+                                <div className="bg-purple-50 p-5 rounded-lg">
+                                    <h3 className="text-lg font-bold text-purple-900 mb-2">Implementation</h3>
+                                    <p className="text-gray-700">{solution.implementation}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                );
+            };
+
+            const NutrientDetails = ({ nutrient, onClose }) => {
+                if (!nutrient) return null;
+
+                return (
+                    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 overflow-y-auto">
+                        <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                            <div className="sticky top-0 bg-gradient-to-r from-blue-600 to-purple-600 text-white p-6 rounded-t-xl">
+                                <div className="flex justify-between items-start">
+                                    <div>
+                                        <h2 className="text-3xl font-bold mb-2">{nutrient.name}</h2>
+                                        <p className="text-blue-100 text-lg">{nutrient.category}</p>
+                                    </div>
+                                    <button
+                                        onClick={onClose}
+                                        className="text-white hover:text-blue-200 text-3xl font-bold ml-4"
+                                    >
+                                        ×
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div className="p-6 space-y-6">
+                                <div className="bg-blue-50 p-5 rounded-lg">
+                                    <h3 className="text-xl font-bold text-blue-900 mb-3">Functions</h3>
+                                    <ul className="space-y-2">
+                                        {nutrient.functions.map((func, idx) => (
+                                            <li key={idx} className="flex items-start">
+                                                <span className="text-blue-600 mr-2">•</span>
+                                                <span className="text-gray-700">{func}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                <div className="bg-red-50 border-2 border-red-300 p-5 rounded-lg">
+                                    <h3 className="text-xl font-bold text-red-900 mb-3">Deficiency Symptoms</h3>
+                                    <p className="text-sm font-semibold text-red-800 mb-3">
+                                        First appears on: {nutrient.affectedFirst}
+                                    </p>
+                                    <ul className="space-y-2">
+                                        {nutrient.deficiencySymptoms.map((symptom, idx) => (
+                                            <li key={idx} className="flex items-start">
+                                                <span className="text-red-600 mr-2">▸</span>
+                                                <span className="text-gray-700">{symptom}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                {nutrient.warning && (
+                                    <div className="bg-yellow-50 border-2 border-yellow-400 p-4 rounded-lg">
+                                        <p className="text-yellow-900 font-bold">⚡ {nutrient.warning}</p>
+                                    </div>
+                                )}
+
+                                <div className="bg-green-50 p-5 rounded-lg">
+                                    <h3 className="text-xl font-bold text-green-900 mb-3">Solutions</h3>
+                                    <ul className="space-y-3">
+                                        {nutrient.solutions.map((solution, idx) => (
+                                            <li key={idx} className="flex items-start bg-white p-3 rounded shadow-sm">
+                                                <span className="text-green-600 mr-2 font-bold">{idx + 1}.</span>
+                                                <span className="text-gray-700">{solution}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                <div className="bg-purple-50 p-5 rounded-lg">
+                                    <h3 className="text-xl font-bold text-purple-900 mb-3">Prevention</h3>
+                                    <ul className="space-y-2">
+                                        {nutrient.prevention.map((prev, idx) => (
+                                            <li key={idx} className="flex items-start">
+                                                <span className="text-purple-600 mr-2">✓</span>
+                                                <span className="text-gray-700">{prev}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                );
+            };
+
+            return (
+                <div className="max-w-7xl mx-auto p-6">
+                    <header className="text-center mb-8">
+                        <h1 className="text-4xl font-bold text-emerald-800 mb-3">
+                            🌾 Rural Nepal Agricultural Revival 🌱
+                        </h1>
+                        <p className="text-xl text-gray-600">
+                            Complete Solution Framework: Mechanization + Soil + Nutrients
+                        </p>
+                    </header>
+
+                    <div className="mb-6 flex gap-2 flex-wrap justify-center">
+                        <Tab id="problem" label="🔍 Problem" active={activeTab === 'problem'} onClick={setActiveTab} />
+                        <Tab id="mechanization" label="🚜 Mechanization" active={activeTab === 'mechanization'} onClick={setActiveTab} />
+                        <Tab id="soil" label="🌱 Soil Tech" active={activeTab === 'soil'} onClick={setActiveTab} />
+                        <Tab id="nutrients" label="📊 Nutrients" active={activeTab === 'nutrients'} onClick={setActiveTab} />
+                        <Tab id="implementation" label="📋 Action Plan" active={activeTab === 'implementation'} onClick={setActiveTab} />
+                    </div>
+
+                    <div className="bg-white rounded-lg shadow-xl p-8">
+                        {activeTab === 'problem' && (
+                            <div className="space-y-6">
+                                <h2 className="text-3xl font-bold text-gray-800 mb-4">{problemData.title}</h2>
+                                
+                                <div className="grid md:grid-cols-3 gap-4">
+                                    {problemData.stats.map((stat, idx) => (
+                                        <StatCard key={idx} {...stat} />
+                                    ))}
+                                </div>
+
+                                <div className="bg-red-50 border-l-4 border-red-500 p-6 rounded">
+                                    <h3 className="text-xl font-bold text-red-900 mb-3">Cascading Consequences</h3>
+                                    <ul className="space-y-2">
+                                        {problemData.consequences.map((cons, idx) => (
+                                            <li key={idx} className="flex items-start">
+                                                <span className="text-red-600 mr-2">▸</span>
+                                                <span className="text-gray-700">{cons}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                <div className="bg-emerald-50 border-l-4 border-emerald-500 p-6 rounded">
+                                    <h3 className="text-xl font-bold text-emerald-900 mb-3">Why This Is Overlooked</h3>
+                                    <p className="text-gray-700 mb-3">
+                                        Migration is celebrated as economic success (remittances support 25% of Nepal's GDP). 
+                                        But the hidden cost is devastating: productive farmland abandoned, food sovereignty lost.
+                                    </p>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'mechanization' && (
+                            <div className="space-y-6">
+                                <div className="mb-6">
+                                    <h2 className="text-3xl font-bold text-gray-800 mb-2">Mechanization Solutions</h2>
+                                    <p className="text-gray-600">
+                                        Technologies to reduce labor bottlenecks
+                                    </p>
+                                </div>
+
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    {mechanizationSolutions.map(solution => (
+                                        <SolutionCard
+                                            key={solution.id}
+                                            solution={solution}
+                                            onClick={setSelectedSolution}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'soil' && (
+                            <div className="space-y-6">
+                                <div className="mb-6">
+                                    <h2 className="text-3xl font-bold text-gray-800 mb-2">Soil Enrichment Tech</h2>
+                                    <p className="text-gray-600">
+                                        Science-backed biochar and composting
+                                    </p>
+                                </div>
+
+                                <div className="grid md:grid-cols-2 gap-6">
+                                    {soilSolutions.map(solution => (
+                                        <SolutionCard
+                                            key={solution.id}
+                                            solution={solution}
+                                            onClick={setSelectedSolution}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'nutrients' && (
+                            <div className="space-y-8">
+                                <div>
+                                    <h2 className="text-3xl font-bold text-gray-800 mb-2">Plant Nutrient Guide</h2>
+                                    <p className="text-gray-600 mb-4">
+                                        Identify, treat, and prevent nutrient deficiencies
+                                    </p>
+                                    
+                                    <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded mb-6">
+                                        <h3 className="font-bold text-blue-900 mb-2">Understanding Mobility</h3>
+                                        <div className="text-sm text-gray-700">
+                                            <p><strong className="text-green-700">Mobile:</strong> Deficiency shows in older/lower leaves</p>
+                                            <p><strong className="text-orange-700">Immobile:</strong> Deficiency shows in young/new leaves</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h3 className="text-2xl font-bold text-blue-800 mb-4">Macronutrients</h3>
+                                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                        {macronutrients.map(nutrient => (
+                                            <NutrientCard
+                                                key={nutrient.id}
+                                                nutrient={nutrient}
+                                                onClick={setSelectedNutrient}
+                                            />
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h3 className="text-2xl font-bold text-purple-800 mb-4">Micronutrients</h3>
+                                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                        {micronutrients.map(nutrient => (
+                                            <NutrientCard
+                                                key={nutrient.id}
+                                                nutrient={nutrient}
+                                                onClick={setSelectedNutrient}
+                                            />
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'implementation' && (
+                            <div className="space-y-6">
+                                <h2 className="text-3xl font-bold text-gray-800 mb-6">3-Phase Plan</h2>
+
+                                {Object.entries(implementationPlan).map(([key, phase]) => (
+                                    <div key={key} className="bg-gradient-to-r from-emerald-50 to-teal-50 p-6 rounded-lg border-2 border-emerald-200">
+                                        <h3 className="text-2xl font-bold text-emerald-800 mb-3">{phase.title}</h3>
+                                        
+                                        <div className="space-y-4">
+                                            <ul className="space-y-2">
+                                                {phase.actions.map((action, idx) => (
+                                                    <li key={idx} className="flex items-start">
+                                                        <span className="text-emerald-600 mr-2 font-bold">{idx + 1}.</span>
+                                                        <span className="text-gray-700">{action}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+
+                                            <div className="grid md:grid-cols-2 gap-4">
+                                                {phase.budget && (
+                                                    <div className="bg-white p-4 rounded">
+                                                        <div className="text-sm text-gray-600">Budget</div>
+                                                        <div className="text-lg font-bold text-blue-600">{phase.budget}</div>
+                                                    </div>
+                                                )}
+                                                {phase.impact && (
+                                                    <div className="bg-white p-4 rounded">
+                                                        <div className="text-sm text-gray-600">Impact</div>
+                                                        <div className="text-lg font-bold text-green-600">{phase.impact}</div>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+
+                    <SolutionDetails solution={selectedSolution} onClose={() => setSelectedSolution(null)} />
+                    <NutrientDetails nutrient={selectedNutrient} onClose={() => setSelectedNutrient(null)} />
+
+                    <footer className="mt-8 text-center text-gray-600 text-sm">
+                        <p>💡 Click any card for detailed information</p>
+                    </footer>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<NepalAgriSolution />, document.getElementById('root'));
+    </script>
+</body>
+</html>
